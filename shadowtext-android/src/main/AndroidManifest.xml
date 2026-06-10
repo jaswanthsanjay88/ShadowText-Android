@@ -439,27 +439,6 @@
 				android:value="org.briarproject.shadowtext.android.settings.SettingsActivity" />
 		</activity>
 
-		<activity
-			android:name="org.briarproject.shadowtext.android.panic.PanicPreferencesActivity"
-			android:exported="false"
-			android:label="@string/panic_setting"
-			android:parentActivityName="org.briarproject.shadowtext.android.settings.SettingsActivity">
-			<meta-data
-				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.shadowtext.android.settings.SettingsActivity" />
-		</activity>
-
-		<activity
-			android:name="org.briarproject.shadowtext.android.panic.PanicResponderActivity"
-			android:exported="true"
-			android:noHistory="true"
-			android:theme="@style/TranslucentTheme">
-			<!-- this can never have launchMode singleTask or singleInstance! -->
-			<intent-filter>
-				<action android:name="info.guardianproject.panic.action.TRIGGER" />
-				<category android:name="android.intent.category.DEFAULT" />
-			</intent-filter>
-		</activity>
 
 		<activity
 			android:name="org.briarproject.shadowtext.android.logout.ExitActivity"

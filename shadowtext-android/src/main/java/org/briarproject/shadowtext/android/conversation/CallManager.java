@@ -538,9 +538,16 @@ public class CallManager implements EventListener {
 							.createInitializationOptions();
 			PeerConnectionFactory.initialize(initializationOptions);
 
+			org.webrtc.audio.AudioDeviceModule audioDeviceModule =
+					org.webrtc.audio.JavaAudioDeviceModule.builder(context)
+							.setUseHardwareAcousticEchoCanceler(true)
+							.setUseHardwareNoiseSuppressor(true)
+							.createAudioDeviceModule();
+
 			PeerConnectionFactory.Options options = new PeerConnectionFactory.Options();
 			peerConnectionFactory = PeerConnectionFactory.builder()
 					.setOptions(options)
+					.setAudioDeviceModule(audioDeviceModule)
 					.createPeerConnectionFactory();
 		}
 	}
@@ -639,7 +646,12 @@ public class CallManager implements EventListener {
 				throw new NullPointerException("Failed to create PeerConnection");
 			}
 
-			AudioSource audioSource = peerConnectionFactory.createAudioSource(new MediaConstraints());
+			MediaConstraints audioConstraints = new MediaConstraints();
+			audioConstraints.mandatory.add(new MediaConstraints.KeyValuePair("googEchoCancellation", "true"));
+			audioConstraints.mandatory.add(new MediaConstraints.KeyValuePair("googNoiseSuppression", "true"));
+			audioConstraints.mandatory.add(new MediaConstraints.KeyValuePair("googAutoGainControl", "true"));
+			audioConstraints.mandatory.add(new MediaConstraints.KeyValuePair("googHighpassFilter", "true"));
+			AudioSource audioSource = peerConnectionFactory.createAudioSource(audioConstraints);
 			if (audioSource == null) {
 				throw new NullPointerException("Failed to create AudioSource");
 			}
@@ -842,6 +854,9 @@ public class CallManager implements EventListener {
 							.setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
 							.build());
 				}
+				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+					ringtonePlayer.setLooping(true);
+				}
 				ringtonePlayer.play();
 			}
 		} catch (Throwable e) {
@@ -868,50 +883,50 @@ public class CallManager implements EventListener {
 			int sampleRate = 8000;
 			int channelConfig = AudioFormat.CHANNEL_IN_MONO;
 			int audioFormat = AudioFormat.ENCODING_PCM_16BIT;
-			int minBufSize = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat);
-
-			if (minBufSize == AudioRecord.ERROR || minBufSize == AudioRecord.ERROR_BAD_VALUE) {
-				return;
+			int bufferSize = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat);
+			if (bufferSize > 0) {
+				audioRecord = new AudioRecord(
+						MediaRecorder.AudioSource.MIC,
+						sampleRate,
+						channelConfig,
+						audioFormat,
+						bufferSize
+				);
+				audioRecord.startRecording();
+				new Thread(this::recordAudioLoop).start();
 			}
-
-			audioRecord = new AudioRecord(
-					MediaRecorder.AudioSource.MIC,
-					sampleRate,
-					channelConfig,
-					audioFormat,
-					minBufSize * 2
-			);
-
-			if (audioRecord.getState() != AudioRecord.STATE_INITIALIZED) {
-				return;
-			}
-
-			audioRecord.startRecording();
-			isRecording = true;
-
-			audioReaderThread = new Thread(() -> {
-				short[] buffer = new short[minBufSize];
-				while (isRecording && callState == CallState.CONNECTED) {
-					int read = audioRecord.read(buffer, 0, buffer.length);
-					if (read > 0) {
-						double sum = 0;
-						for (int i = 0; i < read; i++) {
-							sum += buffer[i] * buffer[i];
-						}
-						double rms = Math.sqrt(sum / read);
-						final int amplitude = (int) Math.min(100, rms / 10);
-						handler.post(() -> notifyAudioAmplitude(amplitude));
-					}
-					try {
-						Thread.sleep(50);
-					} catch (InterruptedException e) {
-						break;
-					}
-				}
-			}, "VoiceCallAudioReader");
-			audioReaderThread.start();
-
 		} catch (Exception ignored) {}
+	}
+
+	private void recordAudioLoop() {
+		byte[] buffer = new byte[1024];
+		while (callState == CallState.CONNECTED && audioRecord != null) {
+			try {
+				int read = audioRecord.read(buffer, 0, buffer.length);
+				if (read > 0) {
+					int maxAmplitude = 0;
+					for (int i = 0; i < read - 1; i += 2) {
+						short val = (short) (((buffer[i + 1] & 0xFF) << 8) | (buffer[i] & 0xFF));
+						if (Math.abs(val) > maxAmplitude) {
+							maxAmplitude = Math.abs(val);
+						}
+					}
+					final int amp = (int) Math.min(100, maxAmplitude / 327.68);
+					handler.post(() -> notifyAudioAmplitude(amp));
+				}
+			} catch (Exception ignored) {
+				break;
+			}
+		}
+		if (audioRecord != null) {
+			try {
+				if (audioRecord.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
+					audioRecord.stop();
+				}
+				audioRecord.release();
+			} catch (Exception ignored) {}
+			audioRecord = null;
+		}
 	}
 
 	private void stopAudioTracking() {
@@ -932,7 +947,11 @@ public class CallManager implements EventListener {
 	}
 
 	private void playTone(int toneType, int durationMs) {
-		// Silenced for minimal monochrome design
+		if (toneGenerator != null) {
+			try {
+				toneGenerator.startTone(toneType, durationMs);
+			} catch (Exception ignored) {}
+		}
 	}
 
 	public void destroy() {
@@ -952,7 +971,8 @@ public class CallManager implements EventListener {
 		if (eglBase != null) {
 			try {
 				eglBase.release();
-			} catch (Exception ignored) {}
+			} catch (Throwable ignored) {}
+			eglBase = null;
 		}
 	}
 
@@ -1034,7 +1054,9 @@ public class CallManager implements EventListener {
 				.addAction(R.drawable.ic_call_lift_green, "Lift", pendingLift)
 				.addAction(R.drawable.ic_call_hangup_red, "Hang up", pendingHangup);
 
-		notificationManager.notify(NOTIFICATION_ID, builder.build());
+		Notification notification = builder.build();
+		notification.flags |= Notification.FLAG_INSISTENT;
+		notificationManager.notify(NOTIFICATION_ID, notification);
 	}
 
 	private void cancelIncomingCallNotification() {
@@ -1063,15 +1085,15 @@ public class CallManager implements EventListener {
 		String text;
 		if (isOutgoing) {
 			if (wasConnected) {
-				text = "📞 Outgoing Call: Connected (" + formatDuration(duration) + ")";
+				text = "Outgoing Call: Connected (" + formatDuration(duration) + ")";
 			} else {
-				text = "📞 Outgoing Call: No Answer";
+				text = "Outgoing Call: No Answer";
 			}
 		} else {
 			if (wasConnected) {
-				text = "📞 Incoming Call: Connected (" + formatDuration(duration) + ")";
+				text = "Incoming Call: Connected (" + formatDuration(duration) + ")";
 			} else {
-				text = "📞 Missed Call";
+				text = "Missed Call";
 			}
 		}
 

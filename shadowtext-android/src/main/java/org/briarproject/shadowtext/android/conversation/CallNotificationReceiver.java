@@ -131,6 +131,8 @@ public class CallNotificationReceiver extends BroadcastReceiver {
 				.addAction(R.drawable.ic_call_lift_green, "Lift", pendingLift)
 				.addAction(R.drawable.ic_call_hangup_red, "Hang up", pendingHangup);
 
-		notificationManager.notify(NOTIFICATION_ID, builder.build());
+		Notification notification = builder.build();
+		notification.flags |= Notification.FLAG_INSISTENT;
+		notificationManager.notify(NOTIFICATION_ID, notification);
 	}
 }

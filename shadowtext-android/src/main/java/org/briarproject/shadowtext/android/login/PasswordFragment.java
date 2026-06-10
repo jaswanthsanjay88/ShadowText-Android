@@ -138,7 +138,24 @@ public class PasswordFragment extends BaseFragment implements TextWatcher {
 	}
 
 	private void validatePassword() {
-		viewModel.validatePassword(password.getText().toString());
+		String entered = password.getText().toString();
+		android.content.SharedPreferences prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
+		String panicPassword = prefs.getString("pref_key_panic_password", "");
+		if (panicPassword != null && !panicPassword.isEmpty() && entered.equals(panicPassword)) {
+			viewModel.deleteAccount();
+			try {
+				java.io.File cacheDir = requireContext().getCacheDir();
+				if (cacheDir != null) org.briarproject.bramble.util.IoUtils.deleteFileOrDir(cacheDir);
+				java.io.File extCacheDir = requireContext().getExternalCacheDir();
+				if (extCacheDir != null) org.briarproject.bramble.util.IoUtils.deleteFileOrDir(extCacheDir);
+			} catch (Exception e) {
+				// ignore
+			}
+			android.os.Process.killProcess(android.os.Process.myPid());
+			System.exit(0);
+			return;
+		}
+		viewModel.validatePassword(entered);
 	}
 
 	private void onPasswordInvalid(DecryptionResult result) {

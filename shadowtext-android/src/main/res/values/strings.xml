@@ -574,20 +574,10 @@
 	<string name="choose_new_password">New password</string>
 	<string name="confirm_new_password">Confirm new password</string>
 	<string name="password_changed">Password has been changed.</string>
-	<string name="panic_setting">Panic button setup</string>
-	<string name="panic_setting_title">Panic button</string>
-	<string name="panic_setting_hint">Configure how ShadowText will react when you use a panic button app</string>
-	<string name="panic_app_setting_title">Panic Button App</string>
-	<string name="unknown_app">an unknown app</string>
-	<string name="panic_app_setting_summary">No app has been set</string>
-	<string name="panic_app_setting_none">None</string>
-	<string name="dialog_title_connect_panic_app">Confirm Panic App</string>
-	<string name="dialog_message_connect_panic_app">Are you sure that you want to allow %1$s to trigger destructive panic button actions?</string>
-	<string name="panic_setting_destructive_action">Destructive Actions</string>
-	<string name="panic_setting_signout_title">Sign Out</string>
-	<string name="panic_setting_signout_summary">Sign out of ShadowText if a panic button is pressed</string>
-	<string name="purge_setting_title">Delete Account</string>
-	<string name="purge_setting_summary">Delete your ShadowText account if a panic button is pressed. Caution: This will permanently delete your identities, contacts and messages</string>
+	<string name="pref_panic_password_title">Panic Password</string>
+	<string name="pref_panic_password_summary">Set a secondary password that instantly wipes the database, clears the app cache, and closes the app when entered on the login screen.</string>
+	<string name="pref_panic_password_dialog_title">Set Panic Password</string>
+
 
 	<!-- Settings Notifications -->
 	<string name="notification_settings_title">Notifications</string>

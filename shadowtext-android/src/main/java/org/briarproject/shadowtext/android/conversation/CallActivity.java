@@ -210,19 +210,7 @@ public class CallActivity extends ShadowTextActivity implements CallManager.Call
 	}
 
 	private void startAnswerPulse() {
-		if (answerPulseSet == null && btnAnswer != null) {
-			ObjectAnimator scaleX = ObjectAnimator.ofFloat(btnAnswer, "scaleX", 1.0f, 1.12f);
-			ObjectAnimator scaleY = ObjectAnimator.ofFloat(btnAnswer, "scaleY", 1.0f, 1.12f);
-			scaleX.setRepeatCount(ValueAnimator.INFINITE);
-			scaleY.setRepeatCount(ValueAnimator.INFINITE);
-			scaleX.setRepeatMode(ValueAnimator.REVERSE);
-			scaleY.setRepeatMode(ValueAnimator.REVERSE);
-
-			answerPulseSet = new AnimatorSet();
-			answerPulseSet.playTogether(scaleX, scaleY);
-			answerPulseSet.setDuration(800);
-			answerPulseSet.start();
-		}
+		// No-op: Disabled pulsing animation for the Answer button
 	}
 
 	private void stopAnswerPulse() {

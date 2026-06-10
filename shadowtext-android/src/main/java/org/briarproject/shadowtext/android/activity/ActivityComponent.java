@@ -45,8 +45,7 @@ import org.briarproject.shadowtext.android.login.StartupActivity;
 import org.briarproject.shadowtext.android.mailbox.MailboxActivity;
 import org.briarproject.shadowtext.android.navdrawer.NavDrawerActivity;
 import org.briarproject.shadowtext.android.navdrawer.TransportsActivity;
-import org.briarproject.shadowtext.android.panic.PanicPreferencesActivity;
-import org.briarproject.shadowtext.android.panic.PanicResponderActivity;
+
 import org.briarproject.shadowtext.android.privategroup.conversation.GroupActivity;
 import org.briarproject.shadowtext.android.privategroup.creation.CreateGroupActivity;
 import org.briarproject.shadowtext.android.privategroup.creation.CreateGroupFragment;
@@ -103,9 +102,6 @@ public interface ActivityComponent {
 
 	void inject(NavDrawerActivity activity);
 
-	void inject(PanicResponderActivity activity);
-
-	void inject(PanicPreferencesActivity activity);
 
 	void inject(AddNearbyContactActivity activity);
 

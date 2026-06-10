@@ -80,7 +80,7 @@ public class SplashScreenActivity extends BaseActivity {
 	private void setPreferencesDefaults() {
 		androidExecutor.runOnBackgroundThread(
 				() -> setDefaultValues(SplashScreenActivity.this,
-						R.xml.panic_preferences, false));
+						R.xml.settings_security, false));
 	}
 
 	// Don't show any warnings here
