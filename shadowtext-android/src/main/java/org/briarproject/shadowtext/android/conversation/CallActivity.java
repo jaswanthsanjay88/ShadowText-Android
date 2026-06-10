@@ -106,19 +106,24 @@ public class CallActivity extends ShadowTextActivity implements CallManager.Call
 
 		viewModel.addListener(this);
 
-		// Start call flow simulation based on intent
-		boolean isAutoConnect = getIntent().getBooleanExtra("EXTRA_AUTO_CONNECT", false);
-		boolean isOutgoing = getIntent().getBooleanExtra("EXTRA_IS_OUTGOING", false);
-		String contactName = getIntent().getStringExtra(EXTRA_CONTACT_NAME);
-		if (contactName == null) contactName = "Alice";
-
-		if (isAutoConnect) {
-			viewModel.receiveIncomingCall(contactName);
-			viewModel.answerCall();
-		} else if (isOutgoing) {
-			viewModel.startOutgoingCall(contactName);
+		// Start call flow or bind to active call
+		CallState currentState = viewModel.getCallState();
+		if (currentState != CallState.IDLE) {
+			onCallStateChanged(currentState);
 		} else {
-			viewModel.receiveIncomingCall(contactName);
+			boolean isAutoConnect = getIntent().getBooleanExtra("EXTRA_AUTO_CONNECT", false);
+			boolean isOutgoing = getIntent().getBooleanExtra("EXTRA_IS_OUTGOING", false);
+			String contactName = getIntent().getStringExtra(EXTRA_CONTACT_NAME);
+			if (contactName == null) contactName = "Alice";
+
+			if (isAutoConnect) {
+				viewModel.receiveIncomingCall(contactName);
+				viewModel.answerCall();
+			} else if (isOutgoing) {
+				viewModel.startOutgoingCall(contactName);
+			} else {
+				viewModel.receiveIncomingCall(contactName);
+			}
 		}
 	}
 
