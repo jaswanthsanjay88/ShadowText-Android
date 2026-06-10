@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Core Theme Palette (Monochrome OLED) -->
+	<color name="briar_primary">#000000</color>
+	<color name="briar_primary_dark">#000000</color>
+	<color name="briar_accent">#E5E7EB</color>
+	
+	<color name="navigation_header_background">#000000</color>
+	<color name="navigation_header_text">#FFFFFF</color>
+
+	<color name="preference_category_background">#000000</color>
+
+	<color name="color_primary">#FFFFFF</color>
+
+	<!-- Chat Bubbles -->
+	<color name="msg_in">#1C1C1E</color>
+	<color name="msg_out">#2C2C2E</color>
+	<color name="notice_in">#121212</color>
+	<color name="notice_out">#1C1C1E</color>
+	<color name="msg_stroke">#2C2C2E</color>
+	<color name="msg_selected_background">#3A3A3C</color>
+	<color name="msg_status_bubble_background">#1C1C1E</color>
+	<color name="msg_status_bubble_foreground">#E5E7EB</color>
+
+	<!-- Surface & Backgrounds -->
+	<color name="window_background">#000000</color>
+	<color name="card_background">#121212</color>
+	<color name="item_background_highlight">#1C1C1E</color>
+	<color name="divider">#1C1C1E</color>
+
+	<!-- Typography -->
+	<color name="briar_text_primary">#FFFFFF</color>
+	<color name="briar_text_link">#E5E7EB</color>
+	<color name="action_bar_text">#FFFFFF</color>
+
+	<!-- Interactive Elements & Buttons -->
+	<color name="briar_button_text_positive">#FFFFFF</color>
+	<color name="briar_button_text_neutral">#E5E7EB</color>
+	<color name="briar_button_text_negative">#8E8E93</color>
+	<color name="briar_button_text_disabled">#48484A</color>
+
+	<!-- Thread Indicators -->
+	<color name="thread_indicator">#8E8E93</color>
+	<color name="thread_item_background">#000000</color>
+	<color name="thread_item_highlight">#1C1C1E</color>
+
+	<!-- Status / Presence Indicators (Minimalist Silvers & Greys) -->
+	<color name="il_border">#2C2C2E</color>
+	<color name="il_background">#121212</color>
+	<color name="il_lime">#E5E7EB</color>
+	<color name="il_orange">#8E8E93</color>
+	<color name="il_red">#3A3A3C</color>
+
+	<!-- Material 3 Redefinitions -->
+	<color name="md_theme_primary">#FFFFFF</color>
+	<color name="md_theme_onPrimary">#000000</color>
+	<color name="md_theme_primaryContainer">#1C1C1E</color>
+	<color name="md_theme_onPrimaryContainer">#FFFFFF</color>
+	<color name="md_theme_inversePrimary">#E5E7EB</color>
+	<color name="md_theme_secondary">#8E8E93</color>
+	<color name="md_theme_onSecondary">#000000</color>
+	<color name="md_theme_tertiary">#8E8E93</color>
+	<color name="md_theme_onTertiary">#000000</color>
+	<color name="md_theme_tertiaryContainer">#2C2C2E</color>
+	<color name="md_theme_onTertiaryContainer">#FFFFFF</color>
+	<color name="md_theme_onBackground">#FFFFFF</color>
+	<color name="md_theme_onSurface">#E5E7EB</color>
+	<color name="md_theme_surfaceDim">#121212</color>
+	<color name="md_theme_error">#3A3A3C</color>
+</resources>

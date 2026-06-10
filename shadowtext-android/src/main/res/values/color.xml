@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Redefined lime colors for monochromatic OLED dark mode theme -->
+	<color name="briar_lime_950">#1C1C1E</color>
+	<color name="briar_lime_600">#8E8E93</color>
+	<color name="briar_lime_600_new">#8E8E93</color>
+	<color name="briar_lime_500">#D1D5DB</color>
+	<color name="briar_lime_400">#FFFFFF</color>
+	<color name="briar_lime_400_new">#FFFFFF</color>
+
+	<color name="briar_blue_900">#184080</color>
+	<color name="briar_blue_800">#134a81</color>
+	<color name="briar_blue_800_new">#1649A0</color>
+	<color name="briar_blue_600">#1b69b6</color>
+	<color name="briar_blue_600_new">#196FDE</color>
+	<color name="briar_blue_400">#418cd8</color>
+	<color name="briar_blue_400_new">#52ADF9</color>
+	<color name="briar_blue_300">#8BCAFD</color>
+	<color name="briar_blue_100">#DDEDFE</color>
+
+	<color name="briar_orange_200">#fed69f</color>
+	<color name="briar_orange_400">#FBBF24</color>
+	<color name="briar_orange_500">#fc9403</color>
+	<color name="briar_orange_500_new">#F59E0B</color>
+
+	<color name="briar_red_400">#f87171</color>
+	<color name="briar_red_500">#db3b21</color>
+	<color name="briar_red_500_new">#EF4444</color>
+	<color name="briar_red_600">#DC2626</color>
+
+	<color name="briar_night_950">#0e171f</color>
+	<color name="briar_night_800">#212d3b</color>
+	<color name="briar_night_700">#2e3d4f</color>
+	<color name="briar_night_700_new">#334155</color>
+	<color name="briar_night_600">#475569</color>
+	<color name="briar_night_500">#435b77</color>
+	<color name="briar_night_100">#F1F5F9</color>
+	<color name="briar_night_50">#ebf3fa</color>
+
+	<color name="briar_gray_900">#2e2e2e</color>
+	<color name="briar_gray_700">#374151</color>
+	<color name="briar_gray_500">#a7a7a7</color>
+	<color name="briar_gray_300">#cccccc</color>
+	<color name="briar_gray_200">#dfdfdf</color>
+	<color name="briar_gray_200_new">#E5E7EB</color>
+	<color name="briar_gray_100">#f2f2f2</color>
+
+	<color name="briar_brand_blue">#000000</color>
+	<color name="briar_brand_green">#E5E7EB</color>
+
+	<color name="briar_primary">#000000</color>
+	<color name="briar_primary_dark">#000000</color>
+	<color name="briar_accent">#E5E7EB</color>
+
+	<color name="navigation_header_background">#FFFFFF</color>
+	<color name="navigation_header_text">#000000</color>
+
+	<color name="window_background">#000000</color>
+	<color name="card_background">#121212</color>
+	<color name="item_background_highlight">#1C1C1E</color>
+	<color name="briar_warning_background">#3A3A3C</color>
+	<color name="action_bar_text">#FFFFFF</color>
+	<color name="private_message_date_inverse">#E5E7EB</color>
+	<color name="forum_avatar_shadow">#99000000</color>
+
+	<color name="color_primary">#FFFFFF</color>
+
+	<color name="msg_in">#1C1C1E</color>
+	<color name="msg_out">#2C2C2E</color>
+	<color name="notice_in">#121212</color>
+	<color name="notice_out">#1C1C1E</color>
+	<color name="msg_stroke_light">#2C2C2E</color>
+	<color name="msg_stroke_dark">#2C2C2E</color>
+	<color name="msg_stroke">#2C2C2E</color>
+	<color name="msg_status_bubble_background">#1C1C1E</color>
+	<color name="msg_status_bubble_foreground">#E5E7EB</color>
+	<color name="msg_selected_background">#3A3A3C</color>
+
+	<color name="il_border">#2C2C2E</color>
+	<color name="il_background">#121212</color>
+	<color name="il_lime">#E5E7EB</color>
+	<color name="il_orange">#8E8E93</color>
+	<color name="il_red">#3A3A3C</color>
+
+	<!-- text colors -->
+	<color name="briar_text_link">#E5E7EB</color>
+	<color name="briar_text_link_inverse">#FFFFFF</color>
+	<color name="briar_text_primary">#FFFFFF</color>
+	<color name="briar_text_primary_inverse">#FFFFFF</color>
+	<color name="briar_text_secondary_inverse">#b4ffffff</color>
+	<color name="briar_text_tertiary_inverse">#80ffffff</color>
+
+	<color name="preference_category_background">#000000</color>
+
+	<color name="briar_button_text_positive">#FFFFFF</color>
+	<color name="briar_button_text_neutral">#E5E7EB</color>
+	<color name="briar_button_text_negative">#8E8E93</color>
+	<color name="briar_button_text_disabled">#48484A</color>
+
+	<color name="thread_indicator">#8E8E93</color>
+	<color name="thread_item_background">#000000</color>
+	<color name="thread_item_highlight">#1C1C1E</color>
+
+	<color name="divider">#1C1C1E</color>
+
+	<color name="md_theme_primary">#FFFFFF</color>
+	<color name="md_theme_onPrimary">#000000</color>
+	<color name="md_theme_primaryContainer">#1C1C1E</color>
+	<color name="md_theme_onPrimaryContainer">#FFFFFF</color>
+	<color name="md_theme_inversePrimary">#E5E7EB</color>
+	<color name="md_theme_secondary">#8E8E93</color>
+	<color name="md_theme_onSecondary">#000000</color>
+	<color name="md_theme_tertiaryContainer">#2C2C2E</color>
+	<color name="md_theme_onTertiaryContainer">#FFFFFF</color>
+	<color name="md_theme_tertiary">#8E8E93</color>
+	<color name="md_theme_onTertiary">#000000</color>
+	<color name="md_theme_onBackground">#FFFFFF</color>
+	<color name="md_theme_onSurface">#E5E7EB</color>
+	<color name="md_theme_surfaceDim">#121212</color>
+	<color name="md_theme_error">#3A3A3C</color>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<SwitchPreferenceCompat
+		android:defaultValue="true"
+		android:key="pref_key_call_enabled"
+		android:summary="@string/pref_call_enable_summary"
+		android:title="@string/pref_call_enable_title"
+		app:iconSpaceReserved="false"
+		app:singleLineTitle="false" />
+
+	<Preference
+		android:key="pref_key_call_ringtone"
+		android:title="@string/pref_call_ringtone_title"
+		android:summary="@string/pref_call_ringtone_summary"
+		app:iconSpaceReserved="false" />
+
+	<Preference
+		android:key="pref_key_call_simulate"
+		android:title="@string/pref_call_simulate_title"
+		android:summary="@string/pref_call_simulate_summary"
+		app:iconSpaceReserved="false" />
+
+</PreferenceScreen>

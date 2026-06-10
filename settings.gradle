@@ -1,0 +1,20 @@
+include ':bramble-api'
+include ':bramble-core'
+include ':bramble-android'
+include ':bramble-java'
+include ':shadowtext-api'
+include ':shadowtext-core'
+include ':shadowtext-android'
+include ':shadowtext-headless'
+// Enable the mailbox integration tests by passing
+// `MAILBOX_INTEGRATION_TESTS=true ./gradlew mailbox-integration-tests:test`
+// on the command line (for CI etc) or set `shadowtext.mailbox_integration_tests=true`
+// in gradle.properties to enable the modules for local development.
+if (ext.has("shadowtext.mailbox_integration_tests") && ext.get("shadowtext.mailbox_integration_tests") == "true"
+		|| System.env.MAILBOX_INTEGRATION_TESTS) {
+	include ':mailbox-integration-tests'
+	include(":mailbox-core")
+	include(":mailbox-lib")
+	project(":mailbox-core").projectDir = file("shadowtext-mailbox/mailbox-core")
+	project(":mailbox-lib").projectDir = file("shadowtext-mailbox/mailbox-lib")
+}

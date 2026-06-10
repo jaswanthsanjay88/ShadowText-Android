@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+    <!-- Hexagon lock/shield outline -->
+    <path
+        android:pathData="M18,2 L34,11 L34,27 L18,35 L2,27 L2,11 Z"
+        android:strokeColor="@color/navigation_header_text"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"/>
+    <!-- Circle keyhole -->
+    <path
+        android:pathData="M18,17 A5,5 0 1,1 17.99,17 Z"
+        android:fillColor="@color/navigation_header_text"/>
+    <!-- Keyhole neck -->
+    <path
+        android:pathData="M18,11 L18,17"
+        android:strokeColor="@color/navigation_header_text"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+</vector>
